@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="sweep" aria-hidden="true"></span>
+    <div>
+      <h1>Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what a launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Snapshot summary"></section>
+
+<section class="panel method">
+  <h2>How the implied value is built</h2>
+  <p class="formula">implied value = TVL &times; category multiple &times; momentum &times; maturity &times; breadth &times; risk discount</p>
+  <p>The category multiple is calibrated inside the snapshot itself: the median market-cap / TVL ratio of
+     protocols in the same category whose token already trades, shrunk toward the global median when few peers
+     exist. Momentum reads the 7-day TVL change, maturity how long the protocol has run while recording no
+     token, breadth its chain count, and the risk discount penalises single-chain concentration and sharp
+     outflows — and a vertical inflow spike, which one incentivised wallet can print. Each protocol also
+     carries a scenario band that widens as its peer sample thins and its snapshot fields go missing, plus
+     the itemised reasons behind its A–D risk grade. Wrapped, staked, bridged and exchange products of
+     tokens that already trade are excluded, and “records no token” is DefiLlama's record — never proof
+     that none exists. This is a ranking model, not financial advice, and it predicts neither whether nor
+     when a token is issued.</p>
+  <div class="calibration" id="calibration"></div>
+</section>
+
+<section class="controls panel" aria-label="Board controls">
+  <label>Search <input id="q" type="search" placeholder="name, slug, chain…"></label>
+  <label>Category <select id="category"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Set
+    <select id="set">
+      <option value="all">All board rows</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="early">Early, below the floor</option>
+      <option value="momentum">Momentum (7d &ge; +5%)</option>
+      <option value="overdue">Long overdue (2.5y+)</option>
+      <option value="steady">Steady TVL, established</option>
+      <option value="spike">Spike check (7d &ge; +50%)</option>
+      <option value="outflow">Outflow watch (7d &le; &minus;10%)</option>
+    </select>
+  </label>
+  <label>Min TVL
+    <select id="mintvl">
+      <option value="0">Any size</option>
+      <option value="50000000">$50M+ (floor)</option>
+      <option value="100000000">$100M+</option>
+      <option value="500000000">$500M+</option>
+    </select>
+  </label>
+  <label>Risk
+    <select id="risk">
+      <option value="all">Any grade</option>
+      <option value="A">A only</option>
+      <option value="B">B or better</option>
+      <option value="C">C or better</option>
+    </select>
+  </label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="age">Time with no token</option>
+      <option value="confidence">Confidence</option>
+      <option value="pool">Illustrative pool</option>
+      <option value="risk">Risk (safest first)</option>
+      <option value="band">Scenario-band upside</option>
+    </select>
+  </label>
+  <button type="button" id="reset" class="reset">Reset filters</button>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board panel" aria-label="Ranked board">
+    <div class="board-head">
+      <span>#</span><span>Protocol</span><span>Implied value</span><span>TVL</span>
+      <span>7d</span><span>Multiple</span><span>Risk</span><span>Signals</span>
+    </div>
+    <div id="rows"></div>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen one and the radar fills again.</p>
+  </section>
+  <aside class="detail panel" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer>
+  <p>Board covers the full watchlist plus the strongest early candidates below the floor. The illustrative pool
+     assumes 8% of implied value allocated to a community distribution; it is a sizing aid, not a promise.
+     Farming costs are working-capital budgets, not fees, and every plan caps exposure at 5% of a farm budget.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
